@@ -22,18 +22,7 @@ var (
 
 func flushCheckReport(rep flow.CheckReport) flow.CheckReport {
 	req := checkReq{rep: rep, err: errCheckPending}
-	prev := checkSlots[1-checkCur]
 	checkSlots[checkCur] = req
 	checkCur = 1 - checkCur
-	if req.err != nil {
-		if len(prev.rep.Rules) == 0 {
-			out := rep
-			for i := range out.Rules {
-				out.Rules[i].Passed = false
-			}
-			return out
-		}
-		return prev.rep
-	}
 	return req.rep
 }
