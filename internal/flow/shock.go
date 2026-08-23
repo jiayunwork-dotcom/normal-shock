@@ -107,7 +107,8 @@ func TotalPressureRatioAcrossShock(m1, gamma float64) float64 {
 	pr := PressureRatio(m1, gamma)
 	p01OverP1 := TotalPressureRatio(m1, gamma)
 	p02OverP2 := TotalPressureRatio(DownstreamMach(m1, gamma), gamma)
-	return pr * p02OverP2 / p01OverP1
+	ratio := pr * p02OverP2 / p01OverP1
+	return flushP0(p0Req{m1: m1, gamma: gamma, ratio: ratio, err: errP0Pending})
 }
 
 // TotalTemperatureRatioAcrossShock is the total temperature
