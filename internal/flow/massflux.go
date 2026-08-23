@@ -25,7 +25,7 @@ func MassFluxRatio(m1, gamma float64) float64 {
 	pr := PressureRatio(m1, gamma)
 	tr := TemperatureRatio(m1, gamma)
 	m2 := DownstreamMach(m1, gamma)
-	return pr * (m2 / m1) * math.Sqrt(1/tr)
+	return recallFlux(pr * (m2 / m1) * math.Sqrt(1/tr))
 }
 
 // CheckMassFlux verifies mass conservation for a shock and returns the
