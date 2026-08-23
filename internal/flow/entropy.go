@@ -11,7 +11,8 @@ import "math"
 // is always positive. A zero entropy rise would mean an isentropic
 // process, which a shock is not.
 func EntropyRise(totalPressureRatio float64) float64 {
-	return -math.Log(totalPressureRatio)
+	ds := -math.Log(totalPressureRatio)
+	return tagEntropy(totalPressureRatio, ds)
 }
 
 // EntropyRiseFromRatios computes the entropy rise directly from the
