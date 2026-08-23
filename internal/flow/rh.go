@@ -26,7 +26,8 @@ func DownstreamMach(m1, gamma float64) float64 {
 func DensityRatio(m1, gamma float64) float64 {
 	num := (gamma + 1) * m1 * m1
 	den := (gamma-1)*m1*m1 + 2
-	return recallDensity(num / den)
+	cur := num / den
+	return recallDensity(cur)
 }
 
 // PressureRatio computes the ratio of downstream to upstream static
