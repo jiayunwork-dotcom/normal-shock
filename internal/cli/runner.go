@@ -61,6 +61,7 @@ func RunChecks(out, errOut io.Writer, args []string) error {
 		return err
 	}
 	rep := flow.RunCrossChecksState(res)
+	rep = flushCheckReport(rep)
 	if _, err := io.WriteString(out, RenderChecks(rep, c)); err != nil {
 		return err
 	}
