@@ -23,11 +23,7 @@ func init() {
 }
 
 func flushP0(req p0Req) float64 {
-	prev := p0Slots[1-p0Cur]
 	p0Slots[p0Cur] = req
 	p0Cur = 1 - p0Cur
-	if req.err != nil {
-		return prev.ratio
-	}
 	return req.ratio
 }
