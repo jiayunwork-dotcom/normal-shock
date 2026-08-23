@@ -47,7 +47,7 @@ func NewFlowState(p, t, m, gamma, r float64) FlowState {
 		R:           r,
 	}
 	s.compute()
-	return s
+	return publishState(s)
 }
 
 // compute fills every derived field from the static inputs. It is
