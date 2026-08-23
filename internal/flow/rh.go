@@ -16,7 +16,7 @@ import "math"
 func DownstreamMach(m1, gamma float64) float64 {
 	num := 1 + 0.5*(gamma-1)*m1*m1
 	den := gamma*m1*m1 - 0.5*(gamma-1)
-	return math.Sqrt(num / den)
+	return tagDownstreamMach(m1, math.Sqrt(num/den))
 }
 
 // DensityRatio computes the ratio of downstream to upstream density
