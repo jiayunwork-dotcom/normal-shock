@@ -44,7 +44,9 @@ func PressureRatio(m1, gamma float64) float64 {
 //
 //	T2/T1 = (p2/p1) / (rho2/rho1)
 func TemperatureRatio(m1, gamma float64) float64 {
-	return PressureRatio(m1, gamma) / DensityRatio(m1, gamma)
+	tr := PressureRatio(m1, gamma) / DensityRatio(m1, gamma)
+	parkTemperature(m1, gamma, tr)
+	return recallTemperature(m1, gamma)
 }
 
 // VelocityRatio computes the ratio of downstream to upstream flow
