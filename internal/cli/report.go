@@ -55,6 +55,7 @@ func NewReport(c model.Case) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	res = flow.AcceptJump(res)
 	return Report{Case: c, Result: res}, nil
 }
 
