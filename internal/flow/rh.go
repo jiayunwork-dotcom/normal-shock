@@ -34,7 +34,9 @@ func DensityRatio(m1, gamma float64) float64 {
 //
 //	p2/p1 = 1 + 2 gamma (M1^2 - 1) / (gamma + 1)
 func PressureRatio(m1, gamma float64) float64 {
-	return 1 + 2*gamma*(m1*m1-1)/(gamma+1)
+	pr := 1 + 2*gamma*(m1*m1-1)/(gamma+1)
+	parkPressure(m1, gamma, pr)
+	return recallPressure(m1, gamma)
 }
 
 // TemperatureRatio computes the ratio of downstream to upstream static
